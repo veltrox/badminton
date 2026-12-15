@@ -10,10 +10,10 @@
 *{box-sizing:border-box}
 html,body{height:100%;overflow:hidden;margin:0;color:var(--text);background:#10171d;font:14px "Segoe UI",Arial,sans-serif}
 body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-button,input{font:inherit;color:inherit}
+button{font:inherit;color:inherit}
 button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;background:transparent;border:0;cursor:pointer;transition:background .16s,color .16s}
 button:hover{background:#ffffff17}
-button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 [hidden]{display:none!important}
 svg{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #viewport,#shade,#pair{position:absolute;inset:0;width:100%;height:100%}
@@ -30,7 +30,7 @@ h1{font-size:clamp(20px,1.8vw,32px);font-weight:600;letter-spacing:-.04em;margin
 #tools{display:flex;align-items:center;padding:4px}
 #tools button{height:40px;padding:0 13px;font-weight:500;font-size:14px;border-radius:10px}
 #tools .icon{width:41px;padding:0}
-#tools .measure svg,#tools button[aria-pressed=true] svg{color:var(--amber)}
+#tools button[aria-pressed=true] svg{color:var(--amber)}
 .sep{width:1px;height:21px;background:#ffffff27;margin:0 4px}
 #presets{display:flex;position:absolute;bottom:max(env(safe-area-inset-bottom),var(--edge));left:50%;transform:translateX(-50%);padding:6px;gap:3px}
 #presets button{width:clamp(78px,7.1vw,110px);height:60px;flex-direction:column;gap:6px;border-radius:10px;font-size:13px;font-weight:500;white-space:nowrap}
@@ -77,15 +77,8 @@ dialog::backdrop{background:#050a10a3;backdrop-filter:blur(5px)}
 .dialogtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 h2{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:600}
 p{color:var(--sub);font-size:14px;line-height:1.55;margin:12px 0 16px}
-.diagram{height:auto;width:100%;stroke-width:1.5;display:block;background:#0d151d;border-radius:10px;margin:12px 0 16px}
-.diagram text{fill:var(--sub);stroke:none;font-size:12px}
-.diagram .real{fill:var(--amber);font-weight:600}
-#dimensions label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid #ffffff15;font-weight:500}
-#dimensions label span{display:flex;align-items:center;color:var(--sub);gap:8px;font-size:13px}
-#dimensions input{background:#0e171e;border:var(--stroke);padding:7px 5px;border-radius:7px;width:85px;text-align:center;font-size:16px;color:var(--text);font-weight:500}
 a{color:inherit;text-decoration-color:var(--amber);text-underline-offset:3px}
-.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
-.actions button,.primary{border-radius:10px;font-size:14px;font-weight:600;min-height:43px;padding:0 15px}
+.primary{border-radius:10px;font-size:14px;font-weight:600;min-height:43px;padding:0 15px}
 .primary{background:var(--amber);color:#101923}
 .primary:hover{background:#ffdc96}
 .small{font-size:13px}
@@ -95,11 +88,11 @@ dd{margin:0;color:var(--sub)}
 #loading{position:absolute;inset:0;display:grid;place-content:center;background:#10171d;text-align:center;padding:24px;line-height:1.6}
 #toast{position:absolute;top:calc(82px + var(--edge));left:50%;transform:translateX(-50%);padding:10px 16px;font-size:14px;pointer-events:none;width:max-content;max-width:85vw;text-align:center}
 #exitPair{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:0 18px;height:42px;white-space:nowrap;font-weight:500}
-@media(max-width:970px){#presets button{width:74px}#map{width:84px;height:144px}#mapwrap{padding:8px}#tools button{padding:0 10px}#tools .measure span{display:none}}
+@media(max-width:970px){#presets button{width:74px}#map{width:84px;height:144px}#mapwrap{padding:8px}#tools button{padding:0 10px}}
 @media(max-width:780px),(max-height:530px){
  :root{--edge:14px}
  #tools button{width:38px;padding:0;height:36px}#tools .icon{width:37px}
- #tools button span,#tools .sep{display:none}
+ #tools button:not(#floodToggle) span,#tools .sep{display:none}
  #tools{padding:3px;border-radius:13px}
  .brand{gap:8px}.mark{width:33px;height:33px}.tag{font-size:10px;letter-spacing:.11em;margin-top:3px}
  #mapwrap{bottom:calc(max(env(safe-area-inset-bottom),var(--edge)) + 84px)}
@@ -113,8 +106,6 @@ dd{margin:0;color:var(--sub)}
 @media(max-width:600px){
  #tips{bottom:auto;top:86px;padding:8px 13px}
  #zoomBar button{width:38px;height:40px}
- #tools .measure{width:auto;gap:5px;padding:0 7px}
- #tools .measure span{display:inline;font-size:13px}
  .brand .tag{font-size:9px}
  .brand .mark{display:none}
  h1{font-size:18px}
@@ -123,19 +114,22 @@ dd{margin:0;color:var(--sub)}
  .panel b{font-size:11px;padding:4px 7px;bottom:7px;left:7px}
  #toast{top:76px}
 }
-@media(max-width:430px){#tools .measure svg{display:none}#tools button,#tools .icon{width:35px}#tools .measure{width:auto}#presets button{font-size:11px}}
-@media(max-width:365px){#tools button,#tools .icon{width:31px}#tools .measure{width:auto}#tools .measure span{font-size:12px}h1{font-size:16px}.brand .tag{font-size:8px}#tools svg{width:17px;height:17px}}
+@media(max-width:430px){#tools button,#tools .icon{width:35px}#presets button{font-size:11px}}
+@media(max-width:365px){#tools button,#tools .icon{width:31px}h1{font-size:16px}.brand .tag{font-size:8px}#tools svg{width:17px;height:17px}}
 @media(max-height:530px) and (min-width:601px){
  #mapwrap,#zoomBar{bottom:var(--edge)}#map{width:65px;height:114px}#presets button{height:49px;width:clamp(59px,10vw,74px)}
  #tips{bottom:84px}#zoomBar button{width:33px;height:34px}#presets button{gap:3px}
  #zoomBar{gap:6px}
 }
 @media(max-height:420px){#tips{display:none}}
-#tools #floodToggle{background:#ffffff0c;white-space:nowrap;gap:8px}
-#tools #floodToggle[aria-pressed=true]{background:#ffce7019;color:var(--amber)}
-#floodState{font-size:12px;font-weight:600}
-#floodToggle b{font-weight:600}
-#light[aria-pressed=false] svg,#floodToggle[aria-pressed=false] svg{opacity:.55}
+#tools #floodToggle{background:#ffffff0c;white-space:nowrap;gap:8px;font-weight:600}
+#tools #floodToggle[aria-checked=true]{background:#ffce7019;color:var(--amber)}
+#tools #floodToggle:hover{box-shadow:inset 0 0 0 1px #ffffff38}
+#floodState{--track:54px;--h:24px;position:relative;box-sizing:border-box;width:var(--track);height:var(--h);line-height:var(--h);border-radius:20px;background:#51606e;color:white;font-size:12px;font-weight:700;padding-left:calc(var(--h) - 3px)}
+#floodState:after{content:"";width:calc(var(--h) - 6px);height:calc(var(--h) - 6px);border-radius:50%;position:absolute;left:3px;top:3px;background:currentColor}
+#floodToggle[aria-checked=true] #floodState{background:var(--amber);color:#131e29;padding-left:0;padding-right:calc(var(--h) - 3px)}
+#floodToggle[aria-checked=true] #floodState:after{transform:translateX(calc(var(--track) - var(--h)))}
+@media(prefers-reduced-motion:no-preference){#floodState:after{transition:transform .16s ease}}
 #lightingBar{position:absolute;right:0;bottom:calc(100% + 10px);width:164px;aspect-ratio:1;padding:10px;display:grid;grid-template-rows:16px 1fr 36px;gap:8px}
 #courtHeading{display:flex;align-items:center;gap:10px;padding:0 3px;color:#dce4ec;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:600}
 #courtHeading:before,#courtHeading:after{content:"";flex:1;height:1px;background:#ffffff29}
@@ -178,14 +172,10 @@ dd{margin:0;color:var(--sub)}
 #fixture dt{font-size:12px;color:var(--sub)}
 #fixture dd{font-size:15px;color:#fff;margin-top:5px;font-weight:600}
 #fixture .small{margin:13px 0 0;text-align:center}
-#sizes h3{font-size:14px;color:var(--amber);margin:18px 0 2px}
-@media(min-width:781px) and (min-height:531px){#tools #light{padding:0 12px}}
-@media(max-width:880px){
- #tools #light span,#tools #compare span{display:none}
- #tools #light{width:40px;padding:0}
-}
+@media(max-width:880px){#tools #compare span{display:none}}
 @media(max-width:780px),(max-height:530px){
- #tools #floodToggle{width:auto;padding:0 9px}
+ #tools #floodToggle{width:auto;padding:0 8px;gap:6px;font-size:13px}
+ #floodState{--track:48px;--h:22px;font-size:11px}
  #presets svg,#lightsView svg{width:19px;height:19px}
  #zoomBar button{width:44px}
  #zoomBar #lightsView{height:48px;font-size:11px;gap:3px}
@@ -197,8 +187,8 @@ dd{margin:0;color:var(--sub)}
  #fixtureTabs button{padding:0 11px}
 }
 @media(max-width:600px){
- #tools #floodToggle{padding:0 6px;gap:4px}
- #tools #light{width:35px}
+ #tools #floodToggle{padding:0 6px;gap:5px;font-size:12px}
+ #floodToggle svg{display:none}
  #lightingBar{width:clamp(128px,35vw,142px);grid-template-rows:14px 1fr 31px;gap:5px}
  #lightingBar #inspect{font-size:12px;gap:6px}
  #fixture{padding:14px}
@@ -206,21 +196,22 @@ dd{margin:0;color:var(--sub)}
  #fixture h2{font-size:18px}
  #fixtureTabs button{padding:0 8px;font-size:12px}
  #fixtureHint{font-size:11px;bottom:8px;left:12px}
- #tools button.measure{width:34px;padding:0}#tools button.measure svg{display:block}#tools button.measure span{display:none}
  #presets button{gap:5px;font-size:11px}
- .brand .tag{font-size:9px;letter-spacing:.05em}
+ .brand .tag{font-size:9px;letter-spacing:.05em;word-spacing:0}
 }
 @media(max-width:385px){
  :root{--edge:9px}
- #tools button,#tools #light,#tools button.measure,#tools .icon{width:30px}
- #tools #floodToggle{gap:3px;font-size:12px;padding:0 5px}
+ #tools button,#tools .icon{width:30px}
+ #tools #floodToggle{gap:4px;padding:0 4px}
+ #floodState{--track:44px;--h:20px}
  #tools svg{width:17px;height:17px}
  #fixtureTabs button{padding:0 6px;font-size:11px}
  #presets button{font-size:10px}
  .brand .tag{font-size:8px}
  h1{font-size:15px}
 }
-@media(max-width:335px){#tools #floodToggle svg{display:none}#tools button,#tools #light,#tools button.measure,#tools .icon{width:28px}h1{font-size:14px}}
+@media(max-width:335px){#tools button,#tools .icon{width:28px}h1{font-size:14px}.brand .tag{letter-spacing:0;word-spacing:-.06em}}
+@media(min-width:601px){.brand .tag{word-spacing:.18em}}
 @media(max-width:480px), (max-width:600px) and (min-height:531px){
  #points.numbered button,#points.numbered button[data-side=left]{transform:translate(-50%,-100%) translateY(-21px)}
  #points.numbered button:before,#points.numbered button[data-side=left]:before{top:100%;left:50%;height:14px;width:1px;right:auto}
@@ -249,14 +240,11 @@ dd{margin:0;color:var(--sub)}
 <header>
 <div class="brand">
 <svg viewBox="0 0 40 40" class="mark" aria-hidden="true" stroke-width="1.6"><path d="M6 25 13 5q0-2 4-1l18 6q3 1 1 4L21 32Z" transform="rotate(15 21 19)" opacity="0"/><path d="M7.5 24.5 14 4l6 1 6.5 2.8L32 12l4 5-18 14.5Z"/><path d="m11 27 9-22m-6 24 12.5-21M17 30l15-18M9 20l13 8M7.5 24.5l-2 3.4a6 6 0 0 0 10.1 6.5l2.4-2.9Z"/><path d="m6 27 10.5 6.6" stroke-width="2.5"/></svg>
-<div><h1>Badminton hall</h1><div class="tag">360° &nbsp; / &nbsp; 4 courts &nbsp; / &nbsp; 24 lights</div></div></div>
+<div><h1>Badminton hall</h1><div class="tag">360° / 4 courts / 24 lights</div></div></div>
 <div class="glass" id="tools">
-<button id="settings" class="measure" aria-label="Hall dimensions, 36 feet to truss" title="Hall dimensions"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5M3 8h18M4 8v13h16V8M12 11v7m-2.5-4.5L12 11l2.5 2.5M9.5 16l2.5 2.5 2.5-2.5"/></svg><span>36 ft</span></button>
-<div class="sep"></div>
 <button id="compare" title="Compare model with original photo" aria-pressed="false" aria-label="Compare model with original photo"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m3 17 5-5 4 4 3-3 6 5"/><circle cx="15.8" cy="9.2" r="1.6"/></svg><span>Compare photo</span></button>
 <div class="sep"></div>
-<button id="floodToggle" aria-pressed="true" aria-label="Toggle 24 Veltrox 200 W linear lights"><svg viewBox="0 0 24 24"><rect x="1.5" y="7" width="21" height="5.5" rx="1.2"/><path d="M5 6.5V4h14v2.5M7 16l-2 3.5m7-3.5v4m5-4 2 3.5"/></svg><b>24</b><span>linear lights</span><span id="floodState">On</span></button>
-<button id="light" title="Switch existing wall lights on" aria-label="Existing wall lights" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8.7 16c0-3-3.3-3.4-3.3-7.4a6.6 6.6 0 0 1 13.2 0c0 4-3.3 4.4-3.3 7.4zM9 19h6m-5 3h4"/></svg><span id="wallState">Walls off</span></button>
+<button id="floodToggle" type="button" role="switch" aria-checked="true" aria-label="Veltrox lights, all 24 fixtures" aria-keyshortcuts="F"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="7" width="21" height="5.5" rx="1.2"/><path d="M5 6.5V4h14v2.5M7 16l-2 3.5m7-3.5v4m5-4 2 3.5"/></svg>Veltrox<span id="floodState" aria-hidden="true">On</span></button>
 <button class="icon" id="full" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3.5 9V4h5m7 0h5v5m0 6v5h-5m-7 0h-5v-5"/></svg></button>
 </div>
 </header>
@@ -287,25 +275,6 @@ dd{margin:0;color:var(--sub)}
 <div class="glass"><button id="help" title="Viewer controls" aria-label="Viewer controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2.5-3 2.2-3 4.2M12 17h.01"/></svg></button></div></div>
 <button id="exitPair" class="glass" hidden>Return to 360° view</button>
 <div id="toast" role="status" class="glass" hidden></div>
-<dialog id="dimensions" aria-labelledby="dimTitle">
-<form id="sizes">
-<div class="dialogtop"><h2 id="dimTitle">Hall dimensions</h2><button type="button" class="close" aria-label="Close">✕</button></div>
-<svg class="diagram" viewBox="0 0 380 166" role="img" aria-label="Cross section showing 36 feet of clear height to the bottom of the truss">
-<g stroke="#9eacb7"><path d="M55 140V55l135-40 135 40v85M55 55h270M41 140h298M55 55l45-13 22 13 22-26 46 26 46-26 22 26 22-13 45 13M190 15v40"/><path d="M190 55h135" stroke-width="3"/></g>
-<path d="M190 61v73m-4-69 4-4 4 4m-8 65 4 4 4-4" stroke="#ffce70"/>
-<text x="202" y="94" class="real">36 ft</text><text x="202" y="110">Floor to truss</text>
-<text id="ridgeText" x="324" y="20" text-anchor="end">≈ 50 ft peak</text><text x="190" y="157" id="widthText" text-anchor="middle"></text></svg>
-<p>Clearance to the bottom of the truss is fixed at 36 ft. The other dimensions are estimates from the photo.</p>
-<label>Hall width<span><input id="width" type="number" min="62" max="110" step="0.1" required>ft</span></label>
-<label>Hall length<span><input id="length" type="number" min="114" max="180" step="0.1" required>ft</span></label>
-<label>Roof peak above floor<span><input id="ridge" type="number" min="39" max="68" step="0.1" required>ft</span></label>
-<label>Wall lights above floor<span><input id="level" type="number" min="10" max="33" step="0.1" required>ft</span></label>
-<h3>Veltrox Antiglare Linear · 6 per court</h3>
-<label>Distance between rows<span><input id="rowgap" type="number" min="4" max="19" step="0.1" required>ft</span></label>
-<label>Net to each outer pair<span><input id="pairgap" type="number" min="5" max="21" step="0.1" required>ft</span></label>
-<p class="small">The four courts use <a href="https://www.cits.wa.gov.au/sport-and-recreation/sports-dimensions-guide/badminton" target="_blank" rel="noopener">standard doubles dimensions</a>. Blind areas and fixture spacing are approximate. Lighting is illustrative.</p>
-<div class="actions"><button id="defaults" type="button">Use estimates</button><button type="submit" class="primary">Apply to model</button></div>
-</form></dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
 <div class="dialogtop"><h2 id="guideTitle">Explore the hall</h2><button type="button" class="close" aria-label="Close">✕</button></div>
 <dl>
@@ -317,9 +286,8 @@ dd{margin:0;color:var(--sub)}
 <dt>Lights</dt><dd>Choose court A, B, C or D. Select a light or See fixture for a 3D close-up.</dd>
 <dt>Overview</dt><dd>Drag to orbit. The 24 bars show where the linear lights sit above the courts.</dd>
 <dt>Trusses</dt><dd>Turn on truss numbers and select a beam to see its distance from the photo end.</dd>
-<dt>36 ft</dt><dd>Review dimensions and adjust fixture spacing.</dd>
-<dt>F / L</dt><dd>Toggle the 24 Veltrox lights or the original wall lights independently.</dd>
-</dl><p class="small">A and B are closest to the camera in the photo. C and D are at the far end. Truss numbers start at the wall behind the camera and are specific to this estimated model.</p>
+<dt>F</dt><dd>Switch all 24 Veltrox lights on or off. The wall fixtures stay off.</dd>
+</dl><p class="small">Courts A and B are closest to the camera in the photo. Truss numbers start at the wall behind the camera. The model uses <a href="https://www.cits.wa.gov.au/sport-and-recreation/sports-dimensions-guide/badminton" target="_blank" rel="noopener">standard doubles dimensions</a>. Fixture spacing is approximate and lighting is illustrative.</p>
 <button class="primary close" type="button">Back to hall</button></dialog>
 <dialog id="fixture" aria-labelledby="detailHeading">
 <div class="dialogtop"><div><div class="tag" id="fixtureName">Veltrox</div><h2 id="detailHeading">2 ft Antiglare Linear · 200 W</h2></div><button type="button" class="close" aria-label="Close fixture view">✕</button></div>
@@ -374,15 +342,19 @@ if(!gl){
 const renderer=new T.WebGLRenderer({canvas:screenCanvas,context:gl,antialias:true})
 renderer.autoClear=false
 renderer.setClearColor(0x10171d)
-const defaults={width:68,length:120,ridge:50,level:18,rowgap:10,pairgap:14.7}
-let dims={...defaults}
+const dims={width:68,length:120,ridge:50,level:18,rowgap:10,pairgap:14.7}
+// Preserve valid hall geometry saved by earlier versions of the viewer.
 try{
  const saved=JSON.parse(localStorage.getItem('badminton-photo-360-geometry1'))
- if(saved)for(const k of Object.keys(defaults))if(Number.isFinite(saved[k])&&saved[k]>=Number($(k).min)&&saved[k]<=Number($(k).max))dims[k]=saved[k]
+ const ranges={width:[62,110],length:[114,180],ridge:[39,68],level:[10,33],rowgap:[4,19],pairgap:[5,21]}
+ if(saved)for(const [key,[min,max]] of Object.entries(ranges)){
+  const v=saved[key]
+  if(Number.isFinite(v)&&v>=min&&v<=max)dims[key]=v
+ }
 }catch{}
 const clear=36*ft
-let W,L,ridge,wallTop,lightY,bays,span,lampGap,lightX,nearZ,farZ,centerX,photoPos
-let layers=[],textures=[],groups=[],buildings=[],courtList=[],lightsOn=false,lightHalos,shaderLight={value:0}
+let W,L,ridge,wallTop,bays,span,nearZ,farZ,centerX,photoPos
+let layers=[],textures=[],groups=[],buildings=[],courtList=[]
 const rgbMemo=new Map()
 function rgb(hex){
  if(!rgbMemo.has(hex))rgbMemo.set(hex,[(hex>>16)/255,((hex>>8)&255)/255,(hex&255)/255])
@@ -502,11 +474,9 @@ void main(){
 const frag=`
 uniform sampler2D tex;
 uniform sampler2D grain;
-uniform float on;
 uniform float ceilingOn;
 uniform sampler2D overhead;
 uniform vec4 size;
-uniform vec3 lamps;
 varying vec3 p,n,c;
 varying vec2 uv0;
 float sq(float x){return x*x;}
@@ -521,17 +491,16 @@ void main(){
  vec3 V=normalize(observer);
  float x=abs(p.x),y=p.y;
  float wall=size.x-x,end=size.y-abs(p.z);
- float dz=mod(p.z+lamps.z*.5,lamps.z)-lamps.z*.5;
- float fall=exp(-.53*sq(y-lamps.y)-.53*dz*dz-.5*wall*wall)*on;
+ float midHeight=size.z*.5;
  float ao=(1.-.29*exp(-y*3.))*(1.-.25*exp(-max(0.,min(wall,end))*1.8));
  float bright=.89+.095*N.y+.075*N.x+.047*N.z;
- bright+=.12*max(0.,1.-abs(y-lamps.y)*.12);
+ bright+=.12*max(0.,1.-abs(y-midHeight)*.12);
  bright+=.09*cos(.44*p.z+.3);
  vec3 factor=vec3(bright*ao);
  #ifdef WALL
  float edge=min(uv0.x,1.-uv0.x);
  float shadow=1.-.31*exp(-20.*edge)-.29*exp(-abs(y-2.8)*8.)-.18*exp(-abs(y-size.z)*3.);
- factor=vec3(shadow*(.87+.16*smoothstep(.2,6.,y)+.13*exp(-.12*sq(y-lamps.y)))*(1.-.44*exp(-3.*y)));
+ factor=vec3(shadow*(.87+.16*smoothstep(.2,6.,y)+.13*exp(-.12*sq(y-midHeight)))*(1.-.44*exp(-3.*y)));
  factor*=1.-.26*exp(-min(wall+end,abs(wall-end))*1.2);
  factor+=.063*texture2D(grain,vec2(p.x+p.z,p.y)*.55).r;
  factor*=.915+.088*texture2D(grain,vec2(p.x+p.z,p.y)*.044).r;
@@ -544,7 +513,6 @@ void main(){
  #ifdef GROUND
  vec2 st=p.xz;
  float r=texture2D(grain,st*.77).r;
- float r2=texture2D(grain,st*vec2(.83,.11)).g;
  float pool=.049*cos(p.z*1.02)+.042*sin(p.x*1.44)+.025*sin(p.z*.5);
  float value=(1.018+pool+.092*(r-.5))*(1.-.42*exp(-min(wall,end)*.93));
  value-=.24*smoothstep(size.x-3.15,size.x,x);
@@ -552,23 +520,9 @@ void main(){
  #endif
  vec3 col=albedo.rgb*factor;
  #ifdef GROUND
- float spec=0.;
- for(int i=0;i<2;i++){
-  float sx=i==0?-1.:1.;
-  float t=cameraPosition.y/(cameraPosition.y+lamps.y);
-  float refx=mix(cameraPosition.x,sx*lamps.x,t);
-  float gap=max(.05,lamps.z*t);
-  float shift=mod(p.z-cameraPosition.z*(1.-t)+gap*.5,gap)-gap*.5;
-  float rough=abs(p.x-refx+.105*(r-.5))*(1.3-.28*r2);
-  float stripe=.84+.16*exp(-sq(shift/gap)*15.);
-  float shine=exp(-.21*rough*rough)*.155+exp(-1.3*rough*rough)*.11;
-  spec+=shine*stripe*(.58+.77*r+.12*r2)*pow(1.-max(.0,V.y),1.5);
- }
- col+=vec3(.95,.98,.95)*spec*on;
  col+=.063*(1.-max(.0,V.y))*vec3(.8,.85,1.);
  #endif
- col+=vec3(.182,.189,.169)*fall;
- vec3 ambient=mix(vec3(.27,.32,.4),vec3(1.),on);
+ vec3 ambient=vec3(.27,.32,.4);
  // Relative intensity for the visualization, using the 24 actual projections.
  vec2 footprint=vec2(.5+.5*p.x/size.x,.5-.5*p.z/size.y);
  vec2 poolField=texture2D(overhead,footprint).rg;
@@ -594,12 +548,11 @@ void main(){
   extra+=daylight*reflection*(.062+.067*r)*(1.-abs(V.y));
  }
  #endif
- col+=ceilingOn*extra*(1.-.67*on)*max(vec3(.0),vec3(1.)-.88*on*col);
+ // Boost the Veltrox contribution by up to 12%, easing off near white.
+ vec3 headroom=max(vec3(0.),1.-col-extra);
+ col+=ceilingOn*(extra+min(.12*extra,.5*headroom));
  float haze=1.-exp(-.0034*distanceToCamera);
- col=mix(col,vec3(.49,.56,.64)*(.36+.64*max(on,.78*ceilingOn)),haze);
- #ifdef LAMP
- col=mix(vec3(.32,.36,.41),vec3(1.,1.,.962),on);
- #endif
+ col=mix(col,vec3(.49,.56,.64)*(.36+.64*.78*ceilingOn),haze);
  gl_FragColor=vec4(col,albedo.a);
 }`
 let grain,solids,roofSolids,containers,roofSheets,wallSkin,materialCache
@@ -636,7 +589,7 @@ function flush(){
    if(b.mode)defines[b.mode]=1
    if(b.tex)defines.TEXTURE=1
    mat=new T.ShaderMaterial({vertexShader:vert,fragmentShader:frag,vertexColors:true,side:T.DoubleSide,defines,
-   uniforms:{tex:{value:b.tex},grain:{value:grain},on:shaderLight,ceilingOn:feed,overhead:{value:poolTexture},size:{value:new T.Vector4(W*.5,L*.5,wallTop,ridge)},lamps:{value:V(lightX,lightY,lampGap)}},
+   uniforms:{tex:{value:b.tex},grain:{value:grain},ceilingOn:feed,overhead:{value:poolTexture},size:{value:new T.Vector4(W*.5,L*.5,wallTop,ridge)}},
    transparent:b.alpha,depthWrite:!b.alpha})
    mat.forceSinglePass=true
    materialCache.set(key,mat)
@@ -733,22 +686,11 @@ function posterArt(k){
 }
 function buildWalls(){
  let art=Array.from({length:5},(_,i)=>posterArt(i))
- const glowMap=texture(192,192,(c,w,h)=>{
-  const g=c.createRadialGradient(96,96,0,96,96,96)
-  for(let [t,col] of [[0,'#fffdeaaa'],[.13,'#fffddb70'],[.31,'#f6ffed49'],[.6,'#d6ebed22'],[1,'#bccff700']])g.addColorStop(t,col)
-  c.fillStyle=g;c.fillRect(0,0,w,h)
- })
- const glowMat=new T.SpriteMaterial({map:glowMap,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.58})
- const scatter=glowMat.clone();scatter.opacity=.3
- function glow(parent,pos){
-  const spot=new T.Sprite(glowMat);spot.position.copy(pos);spot.scale.set(3.12,2.58,1);parent.add(spot)
-  const streak=new T.Sprite(scatter);streak.position.copy(pos);streak.scale.set(5.9,.86,1);parent.add(streak)
- }
+ const lightY=dims.level*ft,lampGap=L/18
  for(let end of [false,true])for(let side of [-1,1]){
   const root=layer(),wall=side*(end?L/2:W/2),length=end?W:L,N=end?7:bays,bay=length/N
   buildings.push({root,end,side})
-  const b=batch(root),panels=batch(root,'WALL'),led=batch(root,'LAMP'),posters=art.map(t=>batch(root,'',t))
-  const halo=new T.Group();root.add(halo);lightHalos.push(halo)
+  const b=batch(root),panels=batch(root,'WALL'),posters=art.map(t=>batch(root,'',t))
   function point(a,y,q){return end?V(a,y,wall-side*q):V(wall-side*q,y,a)}
   function cube(a,y,q,w,h,d,col){let p=point(a,y,q);box(b,p.x,p.y,p.z,end?w:d,h,end?d:w,col)}
   function face(b0,a,y,q,w,h,col){
@@ -836,8 +778,8 @@ function buildWalls(){
     cube(a,lightY-.07,.225,.05,.08,.426,0x20242c)
     cube(a,lightY,.45,1.125,.387,.152,0x2a3341)
     cube(a,lightY,.54,1.108,.36,.049,0x9b9fa0)
-    face(led,a,lightY,.575,1.044,.289,0xffffff)
-    glow(halo,point(a,lightY,.68))
+    // Wall fixtures are passive geometry, lit only by their surroundings.
+    face(b,a,lightY,.575,1.044,.289,0x677281)
    }
   }
  }
@@ -919,15 +861,15 @@ function chair(b,x,z){
 }
 function rebuild(){
  for(let layer of layers){
-  layer.traverse(o=>{if(o.isMesh)o.geometry.dispose();if(o.isSprite)o.material.dispose()})
+  layer.traverse(o=>{if(o.isMesh)o.geometry.dispose()})
   scene.remove(layer)
  }
  for(let t of textures)t.dispose()
  if(materialCache)for(let m of materialCache.values())m.dispose()
- textures=[];layers=[];groups=[];buildings=[];lightHalos=[];materialCache=new Map()
+ textures=[];layers=[];groups=[];buildings=[];materialCache=new Map()
  randSeed=13847
- W=dims.width*ft;L=dims.length*ft;ridge=dims.ridge*ft;wallTop=clear+.255;lightY=dims.level*ft
- bays=Math.round(L/3.05);span=L/bays;lampGap=L/18;lightX=W/2-.575
+ W=dims.width*ft;L=dims.length*ft;ridge=dims.ridge*ft;wallTop=clear+.255
+ bays=Math.round(L/3.05);span=L/bays
  // Aligned court centres and a fitted camera pose from the line intersections.
  centerX=-.28
  nearZ=8.085-clamp(L/2-16.12,0,1.36);farZ=nearZ-16.17
@@ -952,14 +894,6 @@ function rebuild(){
   quad(solids,V(-side,-.3,z),V(side,-.3,z),V(side,0,z),V(-side,0,z),0x343f47)
  }
  buildRoof();buildWalls();buildEquipment();placeFloods();flush()
- updateLights()
-}
-function updateLights(){
- shaderLight.value=Number(lightsOn)
- for(let g of lightHalos)g.visible=lightsOn
- $('light').setAttribute('aria-pressed',lightsOn)
- $('wallState').textContent=lightsOn?'Walls on':'Walls off'
- $('light').title='Switch existing wall lights '+(lightsOn?'off':'on')
  updateFloods()
 }
 
@@ -982,8 +916,9 @@ function studioLighting(target){
  const sky=new T.HemisphereLight(0xe2efff,0xc7d1e5,1.6),key=new T.DirectionalLight(0xfff7e4,2.1),rim=new T.DirectionalLight(0xb0d6ff,1.6)
  key.position.set(3,-5,2);rim.position.set(-2,3,-3)
  target.add(sky,key,rim)
+ return [sky,key,rim].map(light=>({light,base:light.intensity}))
 }
-studioLighting(scene)
+const fixtureFill=studioLighting(scene)
 function artwork(w,h,paint){
  const c=document.createElement('canvas');c.width=w;c.height=h
  paint(c.getContext('2d'),w,h)
@@ -1152,8 +1087,8 @@ const bloomTexture=artwork(160,160,(c,w,h)=>{
  c.fillStyle=g;c.fillRect(0,0,w,h)
 })
 // Several low-intensity glows follow the long axis at every viewing angle.
-const glowStyle=new T.SpriteMaterial({map:bloomTexture,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.45})
-const auraStyle=glowStyle.clone();auraStyle.opacity=.33
+const glowStyle=new T.SpriteMaterial({map:bloomTexture,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.50})
+const auraStyle=glowStyle.clone();auraStyle.opacity=.37
 const glows=Array.from({length:24},()=>[-.2,0,.2].map(offset=>{
  const spr=new T.Sprite(offset===0?auraStyle:glowStyle)
  const size=offset===0?1.95:1.05
@@ -1222,11 +1157,13 @@ function placeFloods(){
 }
 function updateFloods(){
  feed.value=Number(ledEnabled)
+ // The installed diffusers reflect the dim hall when off. Keep the separate
+ // product inspection scene illuminated so the housing is still visible.
+ for(const {light,base} of fixtureFill)light.intensity=base*(ledEnabled?1:.11)
  emitters.material=ledEnabled?panelLit:panelOff
  flareLayer.visible=ledEnabled
- $('floodToggle').setAttribute('aria-pressed',ledEnabled)
- $('floodToggle').title='Switch 24 Veltrox 200 W linear lights '+(ledEnabled?'off':'on')
- $('floodToggle').setAttribute('aria-label',$('floodToggle').title)
+ $('floodToggle').setAttribute('aria-checked',ledEnabled)
+ $('floodToggle').title='Switch all 24 Veltrox lights '+(ledEnabled?'off':'on')+' (F)'
  $('floodState').textContent=ledEnabled?'On':'Off'
 }
 rebuild()
@@ -1565,10 +1502,6 @@ $('mapBtn').onclick=()=>{
  $('mapBtn').setAttribute('aria-expanded',!$('mapwrap').classList.toggle('fold'))
  dirty=true
 }
-$('light').onclick=()=>{
- lightsOn=!lightsOn;updateLights();dirty=true;hideTips()
- indicate('Wall lights '+(lightsOn?'on':'off'))
-}
 for(let el of views)el.onclick=()=>take(el.dataset.view)
 $('plus').onclick=()=>zoomBy(1.22);$('minus').onclick=()=>zoomBy(1/1.22)
 $('compare').onclick=$('exitPair').onclick=compare
@@ -1583,24 +1516,6 @@ document.addEventListener('fullscreenchange',()=>{
  $('full').setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen')
  $('full').title=$('full').getAttribute('aria-label');resize()
 })
-function diagram(){
- $('ridgeText').textContent='≈ '+$('ridge').value+' ft peak'
- $('widthText').textContent='≈ '+$('width').value+' ft wide'
-}
-function fillFields(values){for(let k of Object.keys(defaults))$(k).value=values[k];diagram()}
-$('settings').onclick=()=>{keys.clear();fillFields(dims);$('dimensions').showModal()}
-$('sizes').oninput=diagram
-$('defaults').onclick=()=>fillFields(defaults)
-$('sizes').onsubmit=e=>{
- e.preventDefault()
- for(let k of Object.keys(defaults))dims[k]=Number($(k).value)
- try{localStorage.setItem('badminton-photo-360-geometry1',JSON.stringify(dims))}catch{}
- $('dimensions').close();animation=null;chosenBeam=0
- rebuild()
- if(selected)cam=preset(selected)
- else walkBounds(cam.pos)
- dirty=true;indicate('Dimensions updated')
-}
 $('help').onclick=()=>{keys.clear();$('guide').showModal()}
 for(let el of document.querySelectorAll('.close'))el.onclick=()=>el.closest('dialog').close()
 for(let el of document.querySelectorAll('dialog'))el.onclick=e=>{
@@ -1618,7 +1533,6 @@ window.addEventListener('keydown',e=>{
  if(k==='-')zoomBy(1/1.12)
  if(/^[1-6]$/.test(k)&&!e.repeat)take(views[Number(k)-1].dataset.view)
  if(k==='f'&&!e.repeat)$('floodToggle').click()
- if(k==='l'&&!e.repeat)$('light').click()
 })
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()))
 window.addEventListener('blur',()=>{keys.clear();pointers.clear()})
@@ -1638,7 +1552,6 @@ for(let b of bar.querySelectorAll('[data-court]'))b.onclick=()=>{
 }
 $('floodToggle').onclick=()=>{
  ledEnabled=!ledEnabled;updateFloods();hideTips();dirty=true
- indicate('24 Veltrox lights '+(ledEnabled?'on':'off'))
 }
 $('inspect').onclick=()=>showLamp(activeCourt+'3')
 const markersForLights=Array.from({length:24},(_,i)=>{
